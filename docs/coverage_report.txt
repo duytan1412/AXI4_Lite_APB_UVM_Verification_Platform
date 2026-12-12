@@ -1,3 +1,32 @@
+# Native Functional Coverage — Wave B v1, 2026-10-04
+
+Measured on verified Verilator5.052/UVM2020.3.1. Actual monitor completion/reset events sample bridge_coverage.bridge_cg.
+Native --coverage-user exports one coverage.dat per run; result.json records file SHA256 and includes misses.
+A two-bin probe verifies hit1/miss0 (50%), a complementary run hits the other bin, native merge reaches2/2.
+Accepted merge uses15positive runs only; native counts equal the arithmetic sum of their exports. Faults excluded.
+Those15include13scenario runs plus same-seed repeat and clean recovery. The fixed requirement denominator remains34bins, not15runs or350transactions.
+
+Group | hit/total | uncovered
+register_cp | 8/8 | none
+mask_cp | 4/4 | none
+response_cp | 2/2 | none
+wait_cp | 2/2 | none
+stall_cp | 6/6 | none
+reset_phase_cp | 9/9 | none
+reset_outcome_cp | 3/3 | none
+Selected requirement model:34/34native bins. Not whole-design coverage, exhaustive protocol state space or physical proof.
+
+Denominator34 was fixed before regression in docs/vplan.md. Exclusions v1: startup reset, unselected reset phases,
+address aliases/other invalid addresses, data-bit patterns, wait lengths other than0/3, stall lengths other than0/1/3
+and unnecessary Cartesian crosses. No post-run waiver/bin removal. line/toggle/counters are not functional bins.
+Reset bins use one observed event per assertion, including pre/post-APB aborts; subscriber does not drop reset events.
+Store-site history and accepted/completed/aborted ledger are behavioral checks, not additional coverage bins.
+
+Evidence/source fingerprints: sim_results/uvm_regression.txt. Reproduce with docs/gpio_control_demo.md.
+Remaining: mostly-two-state X/Z limitations; UVM_NO_DPI unused backdoor/polling/C-regex limits; unselected states,
+continuous fairness/throughput, formal proofs, commercial simulators, STA/board and owner mastery unverified.
+
+Historical coverage-intent record (superseded, retained below):
 # Coverage Summary
 
 ## Implemented / Planned Coverpoints

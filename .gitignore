@@ -11,3 +11,15 @@ xcelium.d/
 INCA_libs/
 csrc/
 coverage/
+
+# Local run output, build artifacts and Python cache
+out/
+out-uvm/
+build-uvm/
+*.vvp
+__pycache__/
+
+# AI assistant configuration
+.claude/
+AGENTS.md
+CLAUDE.md

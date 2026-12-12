@@ -18,16 +18,23 @@ interface axi4_lite_if #(parameter int ADDR_WIDTH = 8, parameter int DATA_WIDTH 
     logic [1:0] rresp;
     logic rvalid;
     logic rready;
+    logic reset_request = 0;
 
 `ifdef FORMAL_OR_SIM_ASSERT
-    always_ff @(posedge aclk) begin
-        if (aresetn) begin
-            if (awvalid && !awready) assert ($stable(awaddr));
-            if (wvalid && !wready) assert ($stable(wdata));
-            if (arvalid && !arready) assert ($stable(araddr));
-            if (bvalid) assert (bresp inside {2'b00, 2'b10});
-            if (rvalid) assert (rresp inside {2'b00, 2'b10});
-        end
-    end
+    assert property (@(posedge aclk) disable iff (!aresetn)
+        awvalid && !awready |=> awvalid && $stable(awaddr))
+        else $fatal(1, "ASSERT_AW_STABILITY");
+    assert property (@(posedge aclk) disable iff (!aresetn)
+        wvalid && !wready |=> wvalid && $stable({wdata, wstrb}))
+        else $fatal(1, "ASSERT_W_STABILITY");
+    assert property (@(posedge aclk) disable iff (!aresetn)
+        arvalid && !arready |=> arvalid && $stable(araddr))
+        else $fatal(1, "ASSERT_AR_STABILITY");
+    assert property (@(posedge aclk) disable iff (!aresetn)
+        bvalid && !bready |=> bvalid && $stable(bresp))
+        else $fatal(1, "ASSERT_B_STABILITY");
+    assert property (@(posedge aclk) disable iff (!aresetn)
+        rvalid && !rready |=> rvalid && $stable({rdata, rresp}))
+        else $fatal(1, "ASSERT_R_STABILITY");
 `endif
 endinterface

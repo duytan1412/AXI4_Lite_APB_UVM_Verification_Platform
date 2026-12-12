@@ -19,19 +19,22 @@ module apb_gpio #(
     output logic [DATA_WIDTH-1:0] gpio_dir
 );
 
-    localparam logic [7:0] ADDR_DATA = 8'h00;
-    localparam logic [7:0] ADDR_DIR  = 8'h04;
-    localparam logic [7:0] ADDR_SET  = 8'h08;
-    localparam logic [7:0] ADDR_CLR  = 8'h0c;
+    localparam logic [ADDR_WIDTH-1:0] ADDR_DATA = 'h00;
+    localparam logic [ADDR_WIDTH-1:0] ADDR_DIR  = 'h04;
+    localparam logic [ADDR_WIDTH-1:0] ADDR_SET  = 'h08;
+    localparam logic [ADDR_WIDTH-1:0] ADDR_CLR  = 'h0c;
 
     logic transfer;
+`ifdef UVM_COMMIT_OBSERVATION
+    int unsigned write_commit_count = 0;
+`endif
     assign transfer = psel && penable;
     assign pready = 1'b1;
 
     always_comb begin
         prdata = '0;
         pslverr = 1'b0;
-        unique case (paddr[7:0])
+        unique case (paddr)
             ADDR_DATA: prdata = gpio_data;
             ADDR_DIR:  prdata = gpio_dir;
             ADDR_SET:  prdata = '0;
@@ -48,11 +51,15 @@ module apb_gpio #(
             gpio_data <= '0;
             gpio_dir <= '0;
         end else if (transfer && pwrite && !pslverr) begin
-            unique case (paddr[7:0])
+`ifdef UVM_COMMIT_OBSERVATION
+            if (paddr inside {ADDR_DATA, ADDR_DIR, ADDR_SET, ADDR_CLR})
+                write_commit_count <= write_commit_count + 1;
+`endif
+            unique case (paddr)
                 ADDR_DATA: gpio_data <= apply_wstrb(gpio_data, pwdata, pstrb);
                 ADDR_DIR:  gpio_dir  <= apply_wstrb(gpio_dir, pwdata, pstrb);
-                ADDR_SET:  gpio_data <= gpio_data | pwdata;
-                ADDR_CLR:  gpio_data <= gpio_data & ~pwdata;
+                ADDR_SET:  gpio_data <= gpio_data | apply_wstrb('0, pwdata, pstrb);
+                ADDR_CLR:  gpio_data <= gpio_data & ~apply_wstrb('0, pwdata, pstrb);
                 default: begin end
             endcase
         end

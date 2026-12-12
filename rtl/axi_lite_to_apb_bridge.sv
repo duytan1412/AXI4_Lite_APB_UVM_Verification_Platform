@@ -76,7 +76,7 @@ module axi_lite_to_apb_bridge #(
         penable = 1'b0;
         pwrite  = 1'b0;
         pwdata  = wdata_q;
-        pstrb   = wstrb_q;
+        pstrb   = '0;
 
         unique case (state_q)
             ST_IDLE: begin
@@ -99,6 +99,7 @@ module axi_lite_to_apb_bridge #(
             ST_WRITE_SETUP: begin
                 psel = 1'b1;
                 pwrite = 1'b1;
+                pstrb = wstrb_q;
                 state_d = ST_WRITE_ACCESS;
             end
 
@@ -106,6 +107,7 @@ module axi_lite_to_apb_bridge #(
                 psel = 1'b1;
                 penable = 1'b1;
                 pwrite = 1'b1;
+                pstrb = wstrb_q;
                 if (pready) begin
                     slverr_d = pslverr;
                     state_d = ST_WRITE_RESP;
@@ -164,19 +166,16 @@ module axi_lite_to_apb_bridge #(
     end
 
 `ifdef FORMAL_OR_SIM_ASSERT
-    always_ff @(posedge aclk) begin
-        if (aresetn) begin
-            if (psel && !penable) begin
-                assert ($stable(paddr));
-            end
-            if (s_axi_bvalid) begin
-                assert (s_axi_bresp inside {2'b00, 2'b10});
-            end
-            if (s_axi_rvalid) begin
-                assert (s_axi_rresp inside {2'b00, 2'b10});
-            end
-        end
-    end
+    assert property (@(posedge aclk) disable iff (!aresetn)
+        psel && (!penable || !pready) |=>
+        psel && penable && $stable({paddr, pwrite, pwdata, pstrb}))
+        else $fatal(1, "ASSERT_DUT_APB_STABILITY");
+    assert property (@(posedge aclk) disable iff (!aresetn)
+        s_axi_bvalid |-> s_axi_bresp inside {2'b00, 2'b10})
+        else $fatal(1, "ASSERT_DUT_B_RESPONSE");
+    assert property (@(posedge aclk) disable iff (!aresetn)
+        s_axi_rvalid |-> s_axi_rresp inside {2'b00, 2'b10})
+        else $fatal(1, "ASSERT_DUT_R_RESPONSE");
 `endif
 
 endmodule

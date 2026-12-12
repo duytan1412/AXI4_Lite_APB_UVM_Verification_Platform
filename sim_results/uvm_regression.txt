@@ -1,0 +1,140 @@
+Wave B selected UVM/native coverage reference evidence — 2026-10-04
+Execution: AI reference runs on Ubuntu VMware; owner NOT_ASSESSED; remote CI NOT_RUN.
+Source HEAD: 33d2c61de5f07b9098090644480d54b556533e9a plus complete reviewed WIP (37 files, including untracked inputs).
+Cold snapshot archive SHA256: 2eda6984506be48a77aca53bde1aff073bda28d0edb2029a17aac2321cac24b6
+SV compile/elaboration=0; native C++ build=0; first smoke reused=false, fresh build/output directories.
+Verilator5.052 commit ea338be98e1e838d3518809ce8899f85a009963c
+Accellera UVM2020.3.1 commit 78c06547a2a0a29b3dc9dcafae62b75b2ff61544
+Z3 4.15.4, GCC15.2.0, GNU Make4.4.1, Python3.14.4.
+Flags: --cc --exe --main --timing -sv -Wno-fatal --output-groups 16 --coverage-user
+Defines: UVM_NO_DPI, FORMAL_OR_SIM_ASSERT, UVM_COMMIT_OBSERVATION. Existing5.052 assertions enabled by default, not inferred off from missing --assert.
+Binary SHA256: 365fd60c79128c0ea7547eb3fa4c3d24adc9d915b391a7277d710371c4874677
+Build contract SHA256: 7bb7487245afee6b6a09fdf60b1a8438f7a4b347453b73142ed75cbe15bc46a9
+First cold source/archive plus declared tool/library/compiler and fresh outputs suffice; no private helper or old binary.
+Maintained recipe: docs/gpio_control_demo.md; first build omits --reuse-build, later reuse verifies exact contract/tool/source/binary.
+
+15/15 positive runs: smoke; random/error/wait seeds1/17/73; reset/stall/coverage seed1; random17 identical repeat; restored smoke.
+Subtotal:13scenario runs/316completed; same-seed repeat32completed; post-fault recovery2completed. Run count is not independent-scenario or coverage count.
+359 sequence items;356accepted logical requests;350checked/completed;6reset-aborted;352APB completions;0outstanding.
+Reset:63items,60accepted=54completed+6aborted(4pre-APB/2post-APB),56APB,9selected reset events,19actual GPIO store-site executions.
+Reset phases: idle, AW-only offer, W-only offer, write SETUP, write ACCESS wait, B stall, read SETUP, read ACCESS wait, R stall.
+Not an all-state sweep. AW/W acceptance is joint, not independent buffering. Peripheral state resets independently of historical commits.
+Stall:6completed transactions, B and R each0/1/3cycle holds; VALID/payload properties exercised, exactly-one completion/release.
+Coverage directed:20completed accesses covers all4registers x read/write and4valid-write mask classes.
+Each error run:14transfers,6expectedSLVERR and initialized no-side-effect readbacks. Each wait run:32completed/96ACCESS waits.
+
+9/9 deliberate controls: each shares successful cold build, runtime1, runner1/JSON FAIL, negativeControlCaught=true, no PASS:
+read-data -> DATA; response -> RESPONSE; early-commit/duplicate-commit -> COMMIT;
+apb-stability -> ASSERT_APB_STABILITY; b-stability -> ASSERT_B_STABILITY; r-stability -> ASSERT_R_STABILITY;
+early-response -> ASSERT_RESPONSE_CORRELATION; reset-control -> ASSERT_RESET_CONTROLS.
+No compiler/timeout/collateral checker substitution. Development B/R/early-response controls initially also reached scoreboards;
+those logs are rejected for isolated assertion acceptance; final test-only controls fail before handshake and pass strict checker identity.
+After all controls, clean smoke:2checked transactions, no UVM_ERROR/FATAL.
+
+Native functional coverage v1 (positive-only merge, all misses retained per run):
+register_cp: 8/8; uncovered=0
+mask_cp: 4/4; uncovered=0
+response_cp: 2/2; uncovered=0
+wait_cp: 2/2; uncovered=0
+stall_cp: 6/6; uncovered=0
+reset_phase_cp: 9/9; uncovered=0
+reset_outcome_cp: 3/3; uncovered=0
+Total:34/34selected native bins. This is not whole-design coverage or protocol/commercial/physical sign-off.
+Native merged counts equal the sum of15positive exports exactly; fault-run data is never merged.
+Known-hit/miss probe: each complementary run1/2, native merge2/2; proves sampling/export/merge, not a manual histogram.
+Exclusions fixed before regression in docs/vplan.md: startup reset, other reset phases, unspecified waits/stalls/invalid aliases,
+data-bit pattern space and unnecessary Cartesian crosses. Mostly-two-state X/Z and UVM_NO_DPI limitations remain.
+AR blocking stability property is included but not independently exercised by this selected single-request driver; no blanket assertion closure.
+
+Normalized accepted/completed random traces:64lines/seed,32aligned requests each in DATA/DIR/SET/CLR.
+Seed17 repeat identical; seeds1/17/73 produce3distinct traces under same source/tool/config.
+Trace SHA256 seed1:363545dc6f09d4593bc45a2ae7c854032080dc7c4a5022c8d35efd9a7332771e
+Trace SHA256 seed17:ea208f6d928c429163761e94dbce1739e53fd819314d82d981635102862d04a9
+Trace SHA256 seed73:2a2d9c659ef70349e88ea00163a2c5ddaac800e1e1a76d089983bcd8c62d5b27
+37/37cold WIP source files matched Windows before reporting-only edits;240/240run input fingerprints across24results match.
+142/142raw evidence transfer hashes match; retained native per-run logs/results/coverage and build contract.
+
+Current executable input SHA256:
+8a18dad4b9b83948032cc29f000126bf99609333a7c89c2983bf4c0cb9f574c8  rtl/axi_lite_to_apb_bridge.sv
+3840fe5143ee1ebad1d581282708f82f26a05b87892db76670da02a15dfa799b  rtl/apb_gpio.sv
+cc2288376306ad09a4d838704dce7e4f79b8878ddf045d4534177c2bd06716c5  tb/if/axi4_lite_if.sv
+fd3911ebca6320d56d49109341d5ba6ad370fd2934488a005ec66e692334fb8b  tb/if/apb_if.sv
+e8da2a305030fb6ece5c70afe879ec627db850a7e9e01cfc36c6a34763ec1625  tb/uvm/gpio_model_pkg.sv
+a2eba4ddfbeebfc0022d60cdd5ec2c7db72174eb36f37e1a6c3932a387ccfff3  tb/uvm/bridge_uvm_pkg.sv
+3aa27fe98fa1c45fc07ce2e4ab0a1a2674346d3b25e5e9cbdc5e1f66823ab1fb  tb/uvm/tb_top.sv
+a0c3e26e36ce5842c394b43c0fd2f666658476e7e81bd7763c99324e81c546c4  filelist.f
+bf66c842fd67ac5959407f84a28d8b38115ef8b8f08f7775505fca1dadba5e55  scripts/run_uvm.py
+e2e62771aaa115bf69a081b9ce1e55f669e01702f3c57a22f382d6b7b2fb1502  scripts/run_regression.ps1
+
+Additional current RTL regression: shared model597comparisons;3seeds270APB each plus integrated demo5=815transfers;
+read-data/response portable controls caught. Maintained runner tests10/10UVM on Windows+guest,8/8portable on Windows;
+runner tests are process/contract checks, not DUT scenario counts.
+Optional assertion RED/GREEN: same legal transaction with a new nonzero address, old property compile0/runtime1;
+corrected SETUP->ACCESS/wait property compile0/runtime0. No functional DUT change to appease a false checker.
+Physical board/STA/formal proof, owner competence, commercial backends, publication and remote CI remain separate.
+
+Historical Wave A evidence follows unchanged; do not use its old hashes as current Wave B proof.
+
+UVM front-door reference execution - 2026-10-04 Asia/Saigon
+Actor: AI-assisted reference execution; owner competence NOT_ASSESSED.
+Baseline HEAD: 33d2c61de5f07b9098090644480d54b556533e9a; exact uncommitted source hashes below.
+Host: Ubuntu 26.04.1 VMware; Python3.14.4; GCC15.2.0; GNU Make4.4.1.
+Simulator: Verilator5.052 2026-09-05 rev v5.052; commit ea338be98e1e838d3518809ce8899f85a009963c.
+UVM: Accellera2020.3.1 commit78c06547a2a0a29b3dc9dcafae62b75b2ff61544; Z3 4.15.4.
+Configuration: --cc --exe --main --timing -sv --output-groups16 +define+UVM_NO_DPI; native build -j2 -O0.
+Fresh SV compile/elaboration exit0; native build exit0. Reused only source/dependency/tool/binary-matched build.
+Replay: scripts/run_regression.ps1 -Simulator verilator; Linux helper scripts/run_uvm.py with explicit tools/output/test/seed.
+Status: PASS12/12 positive runs,240 checked/APB transactions. Restore-after-fault smoke PASS2 more.
+SOURCE SHA256:
+rtl/axi_lite_to_apb_bridge.sv 54a49c2f28af30d1cbd6502f7f3e2e0431e7a77d867f3604d36dd4e2e11760df
+rtl/apb_gpio.sv 28f95f2c9c25834c4620531662203c441db96afb6e0b67e22b9ac84fc1e619ac
+tb/if/axi4_lite_if.sv 31dad40a00658c0989ea2d454ce3c040230e03d6586c790b7e8e11ba3a4968df
+tb/if/apb_if.sv 1799c85349e1ff1ef05ee8860dc0188997a511838d07cbf8e3da03fadfbe1f40
+tb/uvm/gpio_model_pkg.sv e8da2a305030fb6ece5c70afe879ec627db850a7e9e01cfc36c6a34763ec1625
+tb/uvm/bridge_uvm_pkg.sv 711e24f0a9d0c7e650da972724d3993bb4b4d9a09ef2a688bcf116a863fa0669
+tb/uvm/tb_top.sv 4052d62f93337209cd2ae7f186b7033f49cb557452625d49d049244ca07a66ca
+filelist.f a0c3e26e36ce5842c394b43c0fd2f666658476e7e81bd7763c99324e81c546c4
+scripts/run_uvm.py 6cd3e4d98ea238110833805acc6231f900d64914b62b2f793511dd3b6cd8bc06
+scripts/run_regression.ps1 29827a4c04ae690568136fe66bf1caa95e63e80c31990f06f7deccb96b9b30cd
+UVM source-tree fingerprint: adb22f8342a16882c02fdff06e0a0d844544bbde718b15225c63b89264af55ed
+OBSERVED POSITIVE RUNS:
+UTC 2026-10-04T02:59:00.658530+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_smoke_test seed=1 fault=none planned=2 sent=2 checked=2 apb=2 reads=1 expected_slverr=0 waited=0 wait_cycles=0 outstanding=0
+UTC 2026-10-04T03:03:02.512793+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_random_rw_test seed=1 fault=none planned=32 sent=32 checked=32 apb=32 reads=20 expected_slverr=0 waited=0 wait_cycles=0 outstanding=0
+UTC 2026-10-04T03:03:03.759486+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_error_test seed=1 fault=none planned=14 sent=14 checked=14 apb=14 reads=9 expected_slverr=6 waited=0 wait_cycles=0 outstanding=0
+UTC 2026-10-04T03:03:04.348295+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_wait_state_test seed=1 fault=none planned=32 sent=32 checked=32 apb=32 reads=20 expected_slverr=0 waited=32 wait_cycles=96 outstanding=0
+UTC 2026-10-04T03:03:05.418506+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_smoke_test seed=17 fault=none planned=2 sent=2 checked=2 apb=2 reads=1 expected_slverr=0 waited=0 wait_cycles=0 outstanding=0
+UTC 2026-10-04T03:03:05.980471+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_random_rw_test seed=17 fault=none planned=32 sent=32 checked=32 apb=32 reads=11 expected_slverr=0 waited=0 wait_cycles=0 outstanding=0
+UTC 2026-10-04T03:03:07.071992+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_error_test seed=17 fault=none planned=14 sent=14 checked=14 apb=14 reads=9 expected_slverr=6 waited=0 wait_cycles=0 outstanding=0
+UTC 2026-10-04T03:03:07.651520+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_wait_state_test seed=17 fault=none planned=32 sent=32 checked=32 apb=32 reads=11 expected_slverr=0 waited=32 wait_cycles=96 outstanding=0
+UTC 2026-10-04T03:03:08.731847+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_smoke_test seed=73 fault=none planned=2 sent=2 checked=2 apb=2 reads=1 expected_slverr=0 waited=0 wait_cycles=0 outstanding=0
+UTC 2026-10-04T03:03:09.323127+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_random_rw_test seed=73 fault=none planned=32 sent=32 checked=32 apb=32 reads=14 expected_slverr=0 waited=0 wait_cycles=0 outstanding=0
+UTC 2026-10-04T03:03:10.410139+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_error_test seed=73 fault=none planned=14 sent=14 checked=14 apb=14 reads=9 expected_slverr=6 waited=0 wait_cycles=0 outstanding=0
+UTC 2026-10-04T03:03:11.021005+00:00 run_exit=0
+UVM_RESULT_PASS test=bridge_wait_state_test seed=73 fault=none planned=32 sent=32 checked=32 apb=32 reads=14 expected_slverr=0 waited=32 wait_cycles=96 outstanding=0
+NEGATIVE CONTROLS:
+fault=read-data runner_exit=1 runtime_exit=1 JSON=FAIL caught=true
+UVM_ERROR tb/uvm/bridge_uvm_pkg.sv(365) @ 145000: uvm_test_top.env.scoreboard [DATA] addr=00 expected=000000a5 AXI=000000a4 APB=000000a4
+[150000] %Fatal: bridge_uvm_pkg.sv:463: Assertion failed in bridge_uvm_pkg.bridge_base_test.report_phase: UVM_CHECK_FAILED see scoreboard/correlation reports
+fault=response runner_exit=1 runtime_exit=1 JSON=FAIL caught=true
+UVM_ERROR tb/uvm/bridge_uvm_pkg.sv(351) @ 95000: uvm_test_top.env.scoreboard [RESPONSE] addr=00 expected=00 actual=10 APBerr=1
+UVM_ERROR tb/uvm/bridge_uvm_pkg.sv(351) @ 145000: uvm_test_top.env.scoreboard [RESPONSE] addr=00 expected=00 actual=10 APBerr=1
+[150000] %Fatal: bridge_uvm_pkg.sv:463: Assertion failed in bridge_uvm_pkg.bridge_base_test.report_phase: UVM_CHECK_FAILED see scoreboard/correlation reports
+POSITIVE RESTORE:
+UVM_RESULT_PASS test=bridge_smoke_test seed=1 fault=none planned=2 sent=2 checked=2 apb=2 reads=1 expected_slverr=0 waited=0 wait_cycles=0 outstanding=0
+Runner behavioral suite:7/7 Windows Python3.13 and VMware Python3.14.4; subprocess exit/timeout/compile/build suppression, completion/counts/seed/fault rejection, exact build-reuse contract.
+LIMITS: UVM_NO_DPI disables unused HDL backdoor/polling/C regex/name checking, not functional checker/driver/monitor/model.
+No numeric coverage DB/report/percentage/closure accepted; address/wait/reset intent bins incomplete. Coverage denominator NOT_MEASURED; no waivers/exclusions used.
+Optional SVA macro, formal, sustained outstanding traffic, all reset phases, UVM AXI B/R backpressure and physical FPGA/synthesis/STA remain outside this proof.
+Vivado BASIC entitlement does not supply this proof; this run uses the separate open-source simulator.
+No owner mastery, publication, remote-CI execution, CPU/firmware or external deployment claim.

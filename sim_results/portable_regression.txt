@@ -1,0 +1,63 @@
+Portable RTL regression log - AXI4_Lite_APB_UVM_Verification_Platform
+Date: 2026-12-12
+Command: python scripts/run_portable.py --output out
+Simulator: Icarus Verilog version 13.0 (stable) (v13_0)
+Runtime: Icarus Verilog runtime version 13.0 (stable) (v13_0)
+Host: Windows 11 (local run, not CI)
+Status: PASS
+
+Source SHA-256:
+  tb/uvm/gpio_model_pkg.sv  e8da2a305030fb6ece5c70afe879ec627db850a7e9e01cfc36c6a34763ec1625
+  rtl/axi_lite_to_apb_bridge.sv  8a18dad4b9b83948032cc29f000126bf99609333a7c89c2983bf4c0cb9f574c8
+  rtl/apb_gpio.sv  3840fe5143ee1ebad1d581282708f82f26a05b87892db76670da02a15dfa799b
+  rtl/axi_gpio_control.sv  bf8e91724ca3ffd5d460cfff0e6213e4b4df3999a3c1ca9417a4b0cf10e97e2e
+  tb/portable/gpio_control_tb.sv  b4a15a8eeaaa1e3c5c5b0ba211a95cdbdc25c55c4428f76ac7ab4d94b3cbe1fe
+  tb/portable/model_contract_tb.sv  cc59f8ce96302e47817d105272ffa61a2307d43d7f1ea42b7df14b8a5f212783
+  scripts/run_portable.py  1dc6556db0e8d2f29c72a7c4216a828cb5bb964b793afd4a9b63b388209b88e4
+
+Runner output:
+  MODEL_PASS checks=597
+  PORTABLE_PASS case=all seed=1 checks=3232 writes=168 reads=102 apb=270 expected_slverr=24 aw_first=33 w_first=16 wait=222 bstall=87 rstall=96 resets=3
+  PORTABLE_PASS case=all seed=17 checks=3111 writes=168 reads=102 apb=270 expected_slverr=28 aw_first=38 w_first=11 wait=184 bstall=93 rstall=101 resets=3
+  PORTABLE_PASS case=all seed=73 checks=3209 writes=168 reads=102 apb=270 expected_slverr=20 aw_first=36 w_first=15 wait=200 bstall=112 rstall=111 resets=3
+  MUTATION_DETECTED fault=read-data exit=1 checker=Read data
+  MUTATION_DETECTED fault=response exit=1 checker=write response
+  PORTABLE_PASS case=demo seed=1 checks=59 writes=4 reads=1 apb=5 expected_slverr=0 aw_first=2 w_first=1 wait=0 bstall=8 rstall=4 resets=2
+  Evidence: out/result.json
+
+Per-step logs (exit code, file, content):
+--- model-compile.txt exit=0
+  (no output)
+--- model-contract.txt exit=0 kind=shared-model-contract-not-uvm-execution
+  MODEL_PASS checks=597
+  tb/portable/model_contract_tb.sv:31: $finish called at 0 (1ps)
+--- compile.txt exit=0
+  rtl/axi_lite_to_apb_bridge.sv:81: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+  rtl/apb_gpio.sv:37: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+  rtl/apb_gpio.sv:58: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+--- seed-1.txt exit=0
+  DEMO_PASS outputs=00000102 direction=00000103
+  PORTABLE_PASS case=all seed=1 checks=3232 writes=168 reads=102 apb=270 expected_slverr=24 aw_first=33 w_first=16 wait=222 bstall=87 rstall=96 resets=3
+  tb/portable/gpio_control_tb.sv:290: $finish called at 18460000 (1ps)
+--- seed-17.txt exit=0
+  DEMO_PASS outputs=00000102 direction=00000103
+  PORTABLE_PASS case=all seed=17 checks=3111 writes=168 reads=102 apb=270 expected_slverr=28 aw_first=38 w_first=11 wait=184 bstall=93 rstall=101 resets=3
+  tb/portable/gpio_control_tb.sv:290: $finish called at 18200000 (1ps)
+--- seed-73.txt exit=0
+  DEMO_PASS outputs=00000102 direction=00000103
+  PORTABLE_PASS case=all seed=73 checks=3209 writes=168 reads=102 apb=270 expected_slverr=20 aw_first=36 w_first=15 wait=200 bstall=112 rstall=111 resets=3
+  tb/portable/gpio_control_tb.sv:290: $finish called at 18620000 (1ps)
+--- mutation-read-data.txt exit=1 kind=checker-negative-control
+  FATAL: tb/portable/gpio_control_tb.sv:71: CHECK_FAILED Read data addr=000
+         Time: 610000  Scope: gpio_control_tb.require
+--- mutation-response.txt exit=1 kind=checker-negative-control
+  FATAL: tb/portable/gpio_control_tb.sv:71: CHECK_FAILED write response addr=004
+         Time: 200000  Scope: gpio_control_tb.require
+--- integrated-compile.txt exit=0
+  rtl/axi_lite_to_apb_bridge.sv:81: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+  rtl/apb_gpio.sv:37: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+  rtl/apb_gpio.sv:58: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+--- integrated-demo.txt exit=0
+  DEMO_PASS outputs=00000102 direction=00000103
+  PORTABLE_PASS case=demo seed=1 checks=59 writes=4 reads=1 apb=5 expected_slverr=0 aw_first=2 w_first=1 wait=0 bstall=8 rstall=4 resets=2
+  tb/portable/gpio_control_tb.sv:290: $finish called at 530000 (1ps)
