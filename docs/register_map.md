@@ -11,6 +11,4 @@ Base address is `0x00`. All registers are 32-bit word-aligned.
 
 Invalid offsets return APB error (`PSLVERR=1`).
 
-The complete configured address width is decoded; `0x100` must not alias `0x00` when ADDR_WIDTH is 12. Unaligned accesses are errors. PSTRB qualifies each byte of DATA, DIR, SET and CLR writes; an all-zero strobe changes no state. SET/CLR reads return zero. Reads drive PSTRB=0. Invalid writes change neither DATA nor DIR. The verified profile is DATA_WIDTH=32, ADDR_WIDTH=12; other parameter combinations are not covered by this run.
-
-`axi_gpio_control` exposes data and direction separately. A later board wrapper must implement physical I/O buffers, input synchronization and constraints; the current design neither drives actual pads nor samples switches/sensors.
+The full address width is decoded, so `0x100` is not an alias of `0x00`, and unaligned addresses are errors. `PSTRB` selects bytes for every register; an all-zero strobe changes nothing. `SET` and `CLR` read as zero.

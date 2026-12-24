@@ -1,0 +1,41 @@
+name: UVM regression
+
+on:
+  push:
+    branches: [main]
+    paths: ["rtl/**", "tb/**", "scripts/run_uvm*", "filelist.f", ".github/workflows/uvm.yml"]
+  workflow_dispatch:
+
+jobs:
+  uvm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: verilator
+        with:
+          path: ~/verilator
+          key: verilator-5.052-${{ runner.os }}
+      - name: Build Verilator 5.052
+        if: steps.verilator.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git help2man perl make autoconf g++ flex bison libfl2 libfl-dev zlib1g-dev
+          git clone --depth 1 --branch v5.052 https://github.com/verilator/verilator.git /tmp/verilator
+          cd /tmp/verilator && autoconf && ./configure --prefix="$HOME/verilator" && make -j"$(nproc)" && make install
+      - name: Get UVM 2020.3.1 and Z3
+        run: |
+          git clone --depth 1 --branch 2020.3.1 https://github.com/accellera-official/uvm-core.git "$RUNNER_TEMP/uvm"
+          python3 -m venv "$RUNNER_TEMP/z3" && "$RUNNER_TEMP/z3/bin/pip" install z3-solver==4.15.4.0
+      - name: Seven tests and nine injected faults
+        run: >
+          bash scripts/run_uvm_all.sh "$HOME/verilator/bin/verilator" "$RUNNER_TEMP/uvm"
+          "$RUNNER_TEMP/z3/bin/z3" "$RUNNER_TEMP/uvm-out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uvm-logs
+          path: |
+            ${{ runner.temp }}/uvm-out/**/*.log
+            ${{ runner.temp }}/uvm-out/**/result.json

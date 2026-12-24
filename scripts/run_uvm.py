@@ -129,7 +129,7 @@ def native_coverage(text):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Verilator backend for run_regression.ps1; real UVM front-door execution.")
+    parser = argparse.ArgumentParser(description="Build and run the UVM environment with Verilator.")
     parser.add_argument("--verilator", default="verilator")
     parser.add_argument("--uvm-root", type=Path, required=True)
     parser.add_argument("--solver", default="z3")
@@ -194,7 +194,7 @@ def main():
         if not (uvm / "uvm_pkg.sv").is_file():
             raise RuntimeError("--uvm-root must contain src/uvm_pkg.sv")
         names = [line.strip() for line in (ROOT / "filelist.f").read_text(encoding="utf-8").splitlines() if line.strip()]
-        source = {name: digest(ROOT / name) for name in names + ["filelist.f", "scripts/run_uvm.py", "scripts/run_regression.ps1"]}
+        source = {name: digest(ROOT / name) for name in names + ["filelist.f", "scripts/run_uvm.py"]}
         dependencies = {str(path.relative_to(uvm)): digest(path) for path in sorted(uvm.rglob("*")) if path.is_file()}
         report.update(sourceSha256=source, compiler={"path": verilator, "version": version.strip()},
                       solver={"path": solver, "version": solver_version.strip()},

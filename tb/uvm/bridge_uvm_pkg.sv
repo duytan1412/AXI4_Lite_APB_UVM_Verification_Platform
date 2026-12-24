@@ -686,10 +686,10 @@ package bridge_uvm_pkg;
                 `uvm_error("STIMULUS", "Not every transfer exercised three APB wait cycles")
         endfunction
     endclass
-    class bridge_waveB_seq extends uvm_sequence #(bridge_txn);
-        `uvm_object_utils(bridge_waveB_seq)
+    class bridge_directed_seq extends uvm_sequence #(bridge_txn);
+        `uvm_object_utils(bridge_directed_seq)
         int mode;
-        function new(string name = "bridge_waveB_seq");
+        function new(string name = "bridge_directed_seq");
             super.new(name);
         endfunction
 
@@ -748,7 +748,7 @@ package bridge_uvm_pkg;
             super.new(name, parent);
         endfunction
         task run_phase(uvm_phase phase);
-            bridge_waveB_seq seq = bridge_waveB_seq::type_id::create("seq");
+            bridge_directed_seq seq = bridge_directed_seq::type_id::create("seq");
             phase.raise_objection(this);
             seq.mode = 1;
             seq.start(env.sequencer);
@@ -762,7 +762,7 @@ package bridge_uvm_pkg;
             super.new(name, parent);
         endfunction
         task run_phase(uvm_phase phase);
-            bridge_waveB_seq seq = bridge_waveB_seq::type_id::create("seq");
+            bridge_directed_seq seq = bridge_directed_seq::type_id::create("seq");
             phase.raise_objection(this);
             seq.mode = 2;
             seq.start(env.sequencer);
@@ -781,7 +781,7 @@ package bridge_uvm_pkg;
             super.new(name, parent);
         endfunction
         task run_phase(uvm_phase phase);
-            bridge_waveB_seq seq = bridge_waveB_seq::type_id::create("seq");
+            bridge_directed_seq seq = bridge_directed_seq::type_id::create("seq");
             phase.raise_objection(this);
             seq.mode = 3;
             seq.start(env.sequencer);

@@ -1,17 +1,48 @@
-name: RTL Lint
+name: RTL regression
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
-  rtl-lint:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Verilator
-        run: sudo apt-get update && sudo apt-get install -y verilator
-      - name: Lint AXI-Lite to APB bridge
-        run: verilator --lint-only -sv -Wno-fatal --top-module axi_lite_to_apb_bridge rtl/axi_lite_to_apb_bridge.sv
-      - name: Lint APB GPIO peripheral
-        run: verilator --lint-only -sv -Wno-fatal --top-module apb_gpio rtl/apb_gpio.sv
+      - run: sudo apt-get update && sudo apt-get install -y verilator
+      - run: verilator --lint-only -sv -Wno-fatal --top-module axi_gpio_control rtl/axi_lite_to_apb_bridge.sv rtl/apb_gpio.sv rtl/axi_gpio_control.sv
+      - run: verilator --lint-only -sv -Wno-fatal blocks/apb_ram/rtl/apb_ram.sv
+      - run: verilator --lint-only -sv -Wno-fatal blocks/axi4_lite_slave/rtl/axi4_lite_slave.sv
+
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: iverilog
+        with:
+          path: ~/iverilog
+          key: iverilog-13.0-${{ runner.os }}
+      - name: Build Icarus Verilog 13.0
+        if: steps.iverilog.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y autoconf bison flex gperf g++ make
+          git clone --depth 1 --branch v13_0 https://github.com/steveicarus/iverilog.git /tmp/iverilog
+          cd /tmp/iverilog && sh autoconf.sh && ./configure --prefix="$HOME/iverilog" && make -j"$(nproc)" && make install
+      - run: echo "$HOME/iverilog/bin" >> "$GITHUB_PATH"
+      - name: Bridge and GPIO
+        run: python3 scripts/run_portable.py --output out/bridge
+      - name: APB memory
+        run: python3 blocks/apb_ram/scripts/run_portable.py --output out/apb_ram
+      - name: AXI4-Lite register bank
+        run: python3 blocks/axi4_lite_slave/scripts/run_portable.py --output out/axi4_lite_slave
+      - name: Regression script tests
+        run: |
+          python3 -m unittest discover -s tb/portable -p "test_runner.py"
+          python3 -m unittest discover -s tb/uvm -p "test_runner.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rtl-regression-logs
+          path: out
