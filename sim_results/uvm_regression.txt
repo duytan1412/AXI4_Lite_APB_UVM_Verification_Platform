@@ -1,6 +1,6 @@
 UVM regression - AXI4-Lite to APB bridge
-Date: 2026-10-04, Ubuntu
-Tools: Verilator 5.052, Accellera UVM 2020.3.1 (UVM_NO_DPI), Z3 4.15.4, GCC 15.2.0
+Date: 2026-12-29, GitHub Actions run 52451318948, Ubuntu
+Tools: Verilator 5.052, Accellera UVM 2020.3.1 (UVM_NO_DPI), Z3 4.15.4
 
 Passing runs (test, seeds, completed transactions per run)
   bridge_smoke_test        1          2
