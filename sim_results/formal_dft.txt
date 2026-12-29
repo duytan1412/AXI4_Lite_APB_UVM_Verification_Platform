@@ -1,0 +1,31 @@
+Formal proof and scan test - AXI4-Lite to APB bridge
+Date: 2026-12-29
+Tools: OSS CAD Suite 2026-12-27 (Yosys 0.72+141, SymbiYosys, ABC, Yices), Icarus Verilog 13.0
+Host: Windows 11 (local run, not CI)
+
+formal/run_formal.py
+  PROVE PASS 26 assertions, unbounded
+  COVER PASS reached LONGEST_WAIT, WRITE_BEATS_READ, WRITE_ERROR_THEN_READ
+  PATHS PASS no input reaches an output without a flip-flop
+  FAULT CAUGHT read-strobe: READ_STROBE_ZERO
+  FAULT CAUGHT write-ignores-pready: ACCESS_HOLDS, APB_STABLE, B_AFTER_APB
+  FAULT CAUGHT write-skips-setup: SETUP_FIRST
+  FAULT CAUGHT bvalid-drops: B_HOLDS
+  FAULT CAUGHT read-error-lost: R_RESPONSE
+  FAULT CAUGHT read-data-not-stored: READ_DATA
+  FAULT CAUGHT write-address-lost: APB_ADDRESS
+  FAULT CAUGHT read-waits-for-lone-aw: READ_ACCEPTED
+  FAULT CAUGHT ready-from-valid: path check found s_axi_awready, s_axi_wready
+  FORMAL_PASS
+
+dft/run_dft.py, seed 1
+  SCAN 513 gates, 148 flip-flops, one chain
+  EQUIVALENCE PASS all 157 registers and outputs match the RTL when scan_en is 0
+  FAULTS 4224 stuck-at pin faults, 2402 after merging equivalent ones
+  ATPG 4210 detected (66.6 % by random patterns), 14 proven untestable, 0 undecided
+  COVERAGE 99.67 % fault coverage, 100.00 % of the testable faults
+  PATTERNS 73 patterns, 11025 clock cycles
+  GOOD REPLAY_PASS 73 patterns
+  BAD 60 of 60 netlists with a testable fault fail the replay
+  QUIET 14 of 14 netlists with an untestable fault pass, as they must
+  DFT_PASS

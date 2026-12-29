@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Simulation waveforms: a write outside the register map returns SLVERR and changes nothing">
+<title>Simulation waveforms: a write outside the register map returns SLVERR and changes nothing</title>
+<rect width="1200" height="620" rx="10" fill="#ffffff"/>
+<defs><marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="a-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="a-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<text x="40" y="42" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">AXI4-Lite registers: a write outside the map changes nothing</text>
+<text x="40" y="70" font-size="16.5" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Four registers sit at 0x00 to 0x0C. The write to 0x10 returns SLVERR, and register 0 still reads 0x12345678.</text>
+<line x1="206.7" y1="116" x2="512.5" y2="116" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="359.6" y="108" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">write 0x00</text>
+<line x1="553.2" y1="116" x2="859.0" y2="116" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+<text x="706.1" y="108" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">write 0x10</text>
+<line x1="899.7" y1="116" x2="1136.2" y2="116" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+<text x="1017.9" y="108" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">read 0x00</text>
+<line x1="186.4" y1="126" x2="186.4" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="221.0" y1="126" x2="221.0" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="255.7" y1="126" x2="255.7" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="290.3" y1="126" x2="290.3" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="325.0" y1="126" x2="325.0" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="359.6" y1="126" x2="359.6" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="394.3" y1="126" x2="394.3" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="428.9" y1="126" x2="428.9" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="463.6" y1="126" x2="463.6" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="498.2" y1="126" x2="498.2" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="532.9" y1="126" x2="532.9" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="567.5" y1="126" x2="567.5" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="602.2" y1="126" x2="602.2" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="636.8" y1="126" x2="636.8" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="671.5" y1="126" x2="671.5" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="706.1" y1="126" x2="706.1" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="740.8" y1="126" x2="740.8" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="775.4" y1="126" x2="775.4" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="810.1" y1="126" x2="810.1" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="844.7" y1="126" x2="844.7" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="879.4" y1="126" x2="879.4" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="914.0" y1="126" x2="914.0" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="948.6" y1="126" x2="948.6" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="983.3" y1="126" x2="983.3" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1017.9" y1="126" x2="1017.9" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1052.6" y1="126" x2="1052.6" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1087.2" y1="126" x2="1087.2" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1121.9" y1="126" x2="1121.9" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1156.5" y1="126" x2="1156.5" y2="602" stroke="#e5e7eb" stroke-width="1"/>
+<text x="160" y="150.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">ACLK</text>
+<polyline points="176.0,154.0 186.4,154.0 186.4,134.0 203.7,134.0 203.7,154.0 221.0,154.0 221.0,134.0 238.4,134.0 238.4,154.0 255.7,154.0 255.7,134.0 273.0,134.0 273.0,154.0 290.3,154.0 290.3,134.0 307.7,134.0 307.7,154.0 325.0,154.0 325.0,134.0 342.3,134.0 342.3,154.0 359.6,154.0 359.6,134.0 377.0,134.0 377.0,154.0 394.3,154.0 394.3,134.0 411.6,134.0 411.6,154.0 428.9,154.0 428.9,134.0 446.3,134.0 446.3,154.0 463.6,154.0 463.6,134.0 480.9,134.0 480.9,154.0 498.2,154.0 498.2,134.0 515.5,134.0 515.5,154.0 532.9,154.0 532.9,134.0 550.2,134.0 550.2,154.0 567.5,154.0 567.5,134.0 584.8,134.0 584.8,154.0 602.2,154.0 602.2,134.0 619.5,134.0 619.5,154.0 636.8,154.0 636.8,134.0 654.1,134.0 654.1,154.0 671.5,154.0 671.5,134.0 688.8,134.0 688.8,154.0 706.1,154.0 706.1,134.0 723.4,134.0 723.4,154.0 740.8,154.0 740.8,134.0 758.1,134.0 758.1,154.0 775.4,154.0 775.4,134.0 792.7,134.0 792.7,154.0 810.1,154.0 810.1,134.0 827.4,134.0 827.4,154.0 844.7,154.0 844.7,134.0 862.0,134.0 862.0,154.0 879.4,154.0 879.4,134.0 896.7,134.0 896.7,154.0 914.0,154.0 914.0,134.0 931.3,134.0 931.3,154.0 948.6,154.0 948.6,134.0 966.0,134.0 966.0,154.0 983.3,154.0 983.3,134.0 1000.6,134.0 1000.6,154.0 1017.9,154.0 1017.9,134.0 1035.3,134.0 1035.3,154.0 1052.6,154.0 1052.6,134.0 1069.9,134.0 1069.9,154.0 1087.2,154.0 1087.2,134.0 1104.6,134.0 1104.6,154.0 1121.9,154.0 1121.9,134.0 1139.2,134.0 1139.2,154.0 1156.5,154.0 1156.5,134.0 1160.0,134.0" fill="none" stroke="#5b6472" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="160" y="184.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">AWVALID</text>
+<rect x="203.7" y="168" width="138.6" height="20" fill="#2563eb" opacity="0.14"/>
+<rect x="619.5" y="168" width="69.3" height="20" fill="#2563eb" opacity="0.14"/>
+<polyline points="176.0,188.0 203.7,188.0 203.7,168.0 342.3,168.0 342.3,188.0 619.5,188.0 619.5,168.0 688.8,168.0 688.8,188.0 1160.0,188.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="218.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">AWADDR</text>
+<line x1="176.0" y1="212.0" x2="203.7" y2="212.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="203.7,212.0 208.7,202 337.3,202 342.3,212.0 337.3,222 208.7,222" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="273.0" y="217.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x00</text>
+<line x1="342.3" y1="212.0" x2="619.5" y2="212.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="619.5,212.0 624.5,202 683.8,202 688.8,212.0 683.8,222 624.5,222" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="654.1" y="217.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x10</text>
+<line x1="688.8" y1="212.0" x2="1160.0" y2="212.0" stroke="#d1d5db" stroke-width="2"/>
+<text x="160" y="252.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">WVALID</text>
+<rect x="273.0" y="236" width="69.3" height="20" fill="#2563eb" opacity="0.14"/>
+<rect x="550.2" y="236" width="138.6" height="20" fill="#2563eb" opacity="0.14"/>
+<polyline points="176.0,256.0 273.0,256.0 273.0,236.0 342.3,236.0 342.3,256.0 550.2,256.0 550.2,236.0 688.8,236.0 688.8,256.0 1160.0,256.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="286.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">WDATA</text>
+<line x1="176.0" y1="280.0" x2="273.0" y2="280.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="273.0,280.0 278.0,270 337.3,270 342.3,280.0 337.3,290 278.0,290" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="307.7" y="284.0" text-anchor="middle" font-size="11.3" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x12345678</text>
+<line x1="342.3" y1="280.0" x2="550.2" y2="280.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="550.2,280.0 555.2,270 683.8,270 688.8,280.0 683.8,290 555.2,290" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="619.5" y="285.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0xFFFFFFFF</text>
+<line x1="688.8" y1="280.0" x2="1160.0" y2="280.0" stroke="#d1d5db" stroke-width="2"/>
+<text x="160" y="320.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">AW/WREADY</text>
+<rect x="290.3" y="304" width="34.6" height="20" fill="#2563eb" opacity="0.14"/>
+<rect x="636.8" y="304" width="34.6" height="20" fill="#2563eb" opacity="0.14"/>
+<polyline points="176.0,324.0 290.3,324.0 290.3,304.0 325.0,304.0 325.0,324.0 636.8,324.0 636.8,304.0 671.5,304.0 671.5,324.0 1160.0,324.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="354.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">BVALID</text>
+<rect x="325.0" y="338" width="173.2" height="20" fill="#15803d" opacity="0.14"/>
+<rect x="671.5" y="338" width="173.2" height="20" fill="#15803d" opacity="0.14"/>
+<polyline points="176.0,358.0 325.0,358.0 325.0,338.0 498.2,338.0 498.2,358.0 671.5,358.0 671.5,338.0 844.7,338.0 844.7,358.0 1160.0,358.0" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="388.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">BRESP</text>
+<line x1="176.0" y1="382.0" x2="325.0" y2="382.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="325.0,382.0 330.0,372 493.2,372 498.2,382.0 493.2,392 330.0,392" fill="#15803d" fill-opacity="0.12" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="411.6" y="387.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">OKAY</text>
+<line x1="498.2" y1="382.0" x2="671.5" y2="382.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="671.5,382.0 676.5,372 839.7,372 844.7,382.0 839.7,392 676.5,392" fill="#15803d" fill-opacity="0.12" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="758.1" y="387.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">SLVERR</text>
+<line x1="844.7" y1="382.0" x2="1160.0" y2="382.0" stroke="#d1d5db" stroke-width="2"/>
+<text x="160" y="422.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">BREADY</text>
+<rect x="480.9" y="406" width="34.6" height="20" fill="#15803d" opacity="0.14"/>
+<rect x="827.4" y="406" width="34.6" height="20" fill="#15803d" opacity="0.14"/>
+<polyline points="176.0,426.0 480.9,426.0 480.9,406.0 515.5,406.0 515.5,426.0 827.4,426.0 827.4,406.0 862.0,406.0 862.0,426.0 1160.0,426.0" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="456.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">register 0</text>
+<polygon points="176.0,450.0 181.0,440 320.0,440 325.0,450.0 320.0,460 181.0,460" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="250.5" y="455.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x00000000</text>
+<polygon points="325.0,450.0 330.0,440 1155.0,440 1160.0,450.0 1155.0,460 330.0,460" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="742.5" y="455.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x12345678</text>
+<text x="160" y="490.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">ARVALID</text>
+<rect x="896.7" y="474" width="69.3" height="20" fill="#2563eb" opacity="0.14"/>
+<polyline points="176.0,494.0 896.7,494.0 896.7,474.0 966.0,474.0 966.0,494.0 1160.0,494.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="524.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">ARADDR</text>
+<line x1="176.0" y1="518.0" x2="896.7" y2="518.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="896.7,518.0 901.7,508 961.0,508 966.0,518.0 961.0,528 901.7,528" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="931.3" y="523.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x00</text>
+<line x1="966.0" y1="518.0" x2="1160.0" y2="518.0" stroke="#d1d5db" stroke-width="2"/>
+<text x="160" y="558.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">RVALID</text>
+<rect x="948.6" y="542" width="173.2" height="20" fill="#15803d" opacity="0.14"/>
+<polyline points="176.0,562.0 948.6,562.0 948.6,542.0 1121.9,542.0 1121.9,562.0 1160.0,562.0" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="592.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">RDATA</text>
+<line x1="176.0" y1="586.0" x2="948.6" y2="586.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="948.6,586.0 953.6,576 1116.9,576 1121.9,586.0 1116.9,596 953.6,596" fill="#15803d" fill-opacity="0.12" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1035.3" y="591.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x12345678</text>
+<line x1="1121.9" y1="586.0" x2="1160.0" y2="586.0" stroke="#d1d5db" stroke-width="2"/>
+</svg>

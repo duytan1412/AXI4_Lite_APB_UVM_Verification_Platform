@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" aria-label="AXI4-Lite to APB bridge: datapath and state machine">
+<title>AXI4-Lite to APB bridge: datapath and state machine</title>
+<rect width="1200" height="690" rx="10" fill="#ffffff"/>
+<defs><marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="a-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="a-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<text x="40" y="42" font-size="21" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Datapath</text>
+<rect x="40" y="66" width="170" height="214" rx="10" fill="#eaf1fe" stroke="#2563eb" stroke-width="2"/>
+<text x="125.0" y="168.8" font-size="19" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">AXI4-Lite</text>
+<text x="125.0" y="190.8" font-size="16" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">master</text>
+<rect x="330" y="66" width="440" height="214" rx="12" fill="#fbfbfd" stroke="#374151" stroke-width="2"/>
+<text x="550" y="94" font-size="19" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Bridge</text>
+<rect x="352" y="112" width="190" height="66" rx="10" fill="#eaf1fe" stroke="#2563eb" stroke-width="2"/>
+<text x="447.0" y="140.8" font-size="16" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Request registers</text>
+<text x="447.0" y="160.8" font-size="14" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">address, data, strobes</text>
+<rect x="560" y="112" width="188" height="66" rx="10" fill="#f2ecfd" stroke="#6d28d9" stroke-width="2"/>
+<text x="654.0" y="140.8" font-size="16" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">7-state FSM</text>
+<text x="654.0" y="160.8" font-size="14" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">one transfer at a time</text>
+<rect x="352" y="196" width="190" height="66" rx="10" fill="#e9f7ee" stroke="#15803d" stroke-width="2"/>
+<text x="447.0" y="224.8" font-size="16" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Response registers</text>
+<text x="447.0" y="244.8" font-size="14" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">read data, error</text>
+<rect x="560" y="196" width="188" height="66" rx="10" fill="#fdeeea" stroke="#c2410c" stroke-width="2"/>
+<text x="654.0" y="224.8" font-size="16" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Error mapping</text>
+<text x="654.0" y="244.8" font-size="14" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">PSLVERR → SLVERR</text>
+<rect x="890" y="66" width="270" height="214" rx="10" fill="#fef4e2" stroke="#b45309" stroke-width="2"/>
+<text x="1025.0" y="137.8" font-size="19" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">APB GPIO</text>
+<text x="1025.0" y="158.8" font-size="15" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">0x00 DATA · 0x04 DIR</text>
+<text x="1025.0" y="179.8" font-size="15" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">0x08 SET · 0x0C CLR</text>
+<text x="1025.0" y="200.8" font-size="15" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">byte strobes on writes</text>
+<text x="1025.0" y="221.8" font-size="15" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">other address: PSLVERR</text>
+<path d="M210,118 L330,118" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<text x="270" y="109" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">AW + W</text>
+<path d="M210,154 L330,154" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<text x="270" y="145" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">AR</text>
+<path d="M330,206 L210,206" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a-green)"/>
+<text x="270" y="197" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">B</text>
+<path d="M330,242 L210,242" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a-green)"/>
+<text x="270" y="233" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">R</text>
+<path d="M770,136 L890,136" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#a-amber)"/>
+<text x="830" y="127" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">request</text>
+<path d="M890,224 L770,224" fill="none" stroke="#b45309" stroke-width="2.2" marker-end="url(#a-amber)"/>
+<text x="830" y="215" font-size="15" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">response</text>
+<line x1="40" y1="316" x2="1160" y2="316" stroke="#e5e7eb" stroke-width="2"/>
+<text x="40" y="354" font-size="21" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">FSM</text>
+<text x="96" y="354" font-size="17" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">a write goes first when both are waiting</text>
+<path d="M136,475.0 L136.0,431.0 Q136,417 150.0,417.0 L330,417" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<text x="228" y="408" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">AWVALID &amp;&amp; WVALID</text>
+<path d="M136,541.0 L136.0,585.0 Q136,599 150.0,599.0 L330,599" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a-green)"/>
+<text x="228" y="590" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">ARVALID</text>
+<path d="M522,417 L632,417" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<path d="M824,417 L934,417" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<text x="879.0" y="408" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">PREADY</text>
+<rect x="330" y="384" width="192" height="66" rx="10" fill="#eaf1fe" stroke="#2563eb" stroke-width="2"/>
+<text x="426.0" y="412.8" font-size="16" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">WRITE_SETUP</text>
+<text x="426.0" y="432.8" font-size="14" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">AWREADY, WREADY, PSEL</text>
+<rect x="632" y="384" width="192" height="66" rx="10" fill="#eaf1fe" stroke="#2563eb" stroke-width="2"/>
+<text x="728.0" y="412.8" font-size="16" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">WRITE_ACCESS</text>
+<text x="728.0" y="432.8" font-size="14" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">PSEL, PENABLE</text>
+<rect x="934" y="384" width="192" height="66" rx="10" fill="#eaf1fe" stroke="#2563eb" stroke-width="2"/>
+<text x="1030.0" y="412.8" font-size="16" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">WRITE_RESP</text>
+<text x="1030.0" y="432.8" font-size="14" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">BVALID</text>
+<path d="M522,599 L632,599" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a-green)"/>
+<path d="M824,599 L934,599" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a-green)"/>
+<text x="879.0" y="590" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">PREADY</text>
+<rect x="330" y="566" width="192" height="66" rx="10" fill="#e9f7ee" stroke="#15803d" stroke-width="2"/>
+<text x="426.0" y="594.8" font-size="16" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">READ_SETUP</text>
+<text x="426.0" y="614.8" font-size="14" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">ARREADY, PSEL</text>
+<rect x="632" y="566" width="192" height="66" rx="10" fill="#e9f7ee" stroke="#15803d" stroke-width="2"/>
+<text x="728.0" y="594.8" font-size="16" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">READ_ACCESS</text>
+<text x="728.0" y="614.8" font-size="14" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">PSEL, PENABLE</text>
+<rect x="934" y="566" width="192" height="66" rx="10" fill="#e9f7ee" stroke="#15803d" stroke-width="2"/>
+<text x="1030.0" y="594.8" font-size="16" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">READ_RESP</text>
+<text x="1030.0" y="614.8" font-size="14" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">RVALID</text>
+<path d="M698,384 C686,350 770,350 758,384" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<text x="778" y="370" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">waits for PREADY</text>
+<path d="M698,632 C686,666 770,666 758,632" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a-green)"/>
+<text x="778" y="658" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">waits for PREADY</text>
+<path d="M1030,450 L1030.0,480.0 Q1030,494.0 1016.0,494.0 L232,494.0" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#a-blue)"/>
+<text x="1044" y="480.0" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="start" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">BREADY</text>
+<path d="M1030,566 L1030.0,536.0 Q1030,522.0 1016.0,522.0 L232,522.0" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#a-green)"/>
+<text x="1044" y="546.0" font-size="14.5" font-weight="400" fill="#1f2937" text-anchor="start" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">RREADY</text>
+<rect x="40" y="475.0" width="192" height="66" rx="10" fill="#f3f4f6" stroke="#6b7280" stroke-width="2"/>
+<text x="136.0" y="504.4" font-size="17" font-weight="650" fill="#1f2937" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">IDLE</text>
+<text x="136.0" y="523.9" font-size="13.5" fill="#5b6472" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">stores the request</text>
+<text x="40" y="672" font-size="16" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">Outputs depend on the state only: no path runs from an input to an output.</text>
+</svg>

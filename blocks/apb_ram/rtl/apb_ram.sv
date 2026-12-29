@@ -72,9 +72,7 @@ module apb_ram #(
                     next_state = IDLE;
             end
             ACCESS: begin
-                // Transition out of ACCESS happens in 1 cycle for zero wait state
-                // Or when PREADY is asserted for wait state implementations.
-                // Assuming 0 wait states for APB RAM to simply be ready immediately.
+                // PREADY is registered, so every transfer has two wait states.
                 if (PSEL && !PENABLE)
                     next_state = SETUP; // Back-to-back
                 else if (!PSEL)

@@ -106,6 +106,19 @@ module gpio_control_tb #(parameter integer INTEGRATED = 0);
         end
     end
 
+    // AXI allows no combinational path from an input to an output. Every input here
+    // changes on the falling edge, so the outputs must be the same before and after it.
+    logic [ADDR_WIDTH+79:0] outputs, outputs_early;
+    logic reset_early;
+    assign outputs = {s_axi_awready, s_axi_wready, s_axi_bvalid, s_axi_bresp, s_axi_arready,
+                      s_axi_rvalid, s_axi_rresp, s_axi_rdata,
+                      paddr, psel, penable, pwrite, pwdata, pstrb};
+    always @(posedge aclk) begin
+        #1 outputs_early = outputs; reset_early = aresetn;
+        #8 if (reset_early && aresetn && outputs !== outputs_early)
+            $fatal(1, "CHECK_FAILED output follows an input without a clock edge");
+    end
+
     task automatic reset_dut;
         @(negedge aclk);
         aresetn = 0;

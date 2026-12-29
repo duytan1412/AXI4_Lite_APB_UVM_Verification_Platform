@@ -2,6 +2,8 @@
 
 Four 32-bit registers with byte strobes. `AW` and `W` may arrive in either order. Unaligned and out-of-range addresses return `SLVERR` and change nothing.
 
+![A write outside the register map](../../docs/axi4_lite_slave_waveforms.svg)
+
 The testbench checks all 16 strobe masks on every register, both channel orders, stalled `B` and `R`, and a read and write to the same register in the same cycle (the read returns the old value).
 
 ```bash

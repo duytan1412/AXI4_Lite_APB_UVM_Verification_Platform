@@ -77,7 +77,7 @@ module apb_gpio #(
                 merged[byte_idx*8 +: 8] = new_value[byte_idx*8 +: 8];
             end
         end
-        return merged;
+        apply_wstrb = merged;
     endfunction
 
 endmodule

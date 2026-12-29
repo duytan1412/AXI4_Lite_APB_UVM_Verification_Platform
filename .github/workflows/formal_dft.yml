@@ -1,0 +1,30 @@
+name: Formal and DFT
+
+on:
+  push:
+    branches: [main]
+    paths: ["rtl/**", "formal/**", "dft/**", ".github/workflows/formal_dft.yml"]
+  pull_request:
+
+jobs:
+  formal-dft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          version: "2026-12-27"
+      - name: Prove the bridge and catch the injected faults
+        run: python3 formal/run_formal.py --output out/formal
+      - name: Scan insertion, test generation and replay
+        run: python3 dft/run_dft.py --output out/dft
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: formal-dft-logs
+          path: |
+            out/formal/work/*.log
+            out/dft/*.log
+            out/dft/patterns.txt
+            out/dft/untestable.txt
