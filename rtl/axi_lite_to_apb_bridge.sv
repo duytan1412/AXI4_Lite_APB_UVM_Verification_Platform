@@ -79,17 +79,17 @@ module axi_lite_to_apb_bridge #(
         pstrb   = '0;
 
         unique case (state_q)
+            // READY is asserted one clock after VALID is seen, from the state register
+            // alone: AXI allows no combinational path from an input to an output.
+            // VALID and its payload are held until READY, so they are stored here.
             ST_IDLE: begin
                 if (s_axi_awvalid && s_axi_wvalid) begin
-                    s_axi_awready = 1'b1;
-                    s_axi_wready  = 1'b1;
                     addr_d = s_axi_awaddr;
                     wdata_d = s_axi_wdata;
                     wstrb_d = s_axi_wstrb;
                     slverr_d = 1'b0;
                     state_d = ST_WRITE_SETUP;
                 end else if (s_axi_arvalid) begin
-                    s_axi_arready = 1'b1;
                     addr_d = s_axi_araddr;
                     slverr_d = 1'b0;
                     state_d = ST_READ_SETUP;
@@ -97,6 +97,8 @@ module axi_lite_to_apb_bridge #(
             end
 
             ST_WRITE_SETUP: begin
+                s_axi_awready = 1'b1;
+                s_axi_wready  = 1'b1;
                 psel = 1'b1;
                 pwrite = 1'b1;
                 pstrb = wstrb_q;
@@ -122,6 +124,7 @@ module axi_lite_to_apb_bridge #(
             end
 
             ST_READ_SETUP: begin
+                s_axi_arready = 1'b1;
                 psel = 1'b1;
                 state_d = ST_READ_ACCESS;
             end

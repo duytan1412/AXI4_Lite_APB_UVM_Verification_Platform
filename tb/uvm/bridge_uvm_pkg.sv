@@ -200,12 +200,13 @@ package bridge_uvm_pkg;
             vif.bready <= tx.stall_cycles == 0 && tx.reset_phase == 0;
             do @(posedge vif.aclk); while (vif.aresetn && !(vif.awready && vif.wready));
             if (!vif.aresetn) begin drive_idle(); return; end
+            // The AXI handshake and the APB SETUP phase share this clock.
+            if (tx.reset_phase == 4) begin pulse_reset(); return; end
             @(negedge vif.aclk);
             vif.awvalid <= 0;
             vif.wvalid <= 0;
-            if (tx.reset_phase inside {4, 5}) begin
-                do @(posedge vif.aclk); while (!(apb_vif.psel &&
-                    (tx.reset_phase == 4 ? !apb_vif.penable : apb_vif.penable && !apb_vif.pready)));
+            if (tx.reset_phase == 5) begin
+                do @(posedge vif.aclk); while (!(apb_vif.psel && apb_vif.penable && !apb_vif.pready));
                 pulse_reset();
                 return;
             end
@@ -228,10 +229,10 @@ package bridge_uvm_pkg;
             vif.rready <= tx.stall_cycles == 0 && tx.reset_phase == 0;
             do @(posedge vif.aclk); while (vif.aresetn && !vif.arready);
             if (!vif.aresetn) begin drive_idle(); return; end
+            if (tx.reset_phase == 7) begin pulse_reset(); return; end
             @(negedge vif.aclk); vif.arvalid <= 0;
-            if (tx.reset_phase inside {7, 8}) begin
-                do @(posedge vif.aclk); while (!(apb_vif.psel &&
-                    (tx.reset_phase == 7 ? !apb_vif.penable : apb_vif.penable && !apb_vif.pready)));
+            if (tx.reset_phase == 8) begin
+                do @(posedge vif.aclk); while (!(apb_vif.psel && apb_vif.penable && !apb_vif.pready));
                 pulse_reset();
                 return;
             end

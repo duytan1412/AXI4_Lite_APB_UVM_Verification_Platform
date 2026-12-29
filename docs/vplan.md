@@ -35,6 +35,19 @@ Left out: start-up reset, other wait and stall lengths, address aliases beyond t
 | Response before APB completion | `ASSERT_RESPONSE_CORRELATION` |
 | Control signals active in reset | `ASSERT_RESET_CONTROLS` |
 
+## Formal proof
+
+[`formal/bridge_formal.sv`](../formal/bridge_formal.sv) proves these for any address, data, wait pattern of up to seven cycles and reset time:
+
+| Requirement | Assertions |
+|---|---|
+| One transaction at a time, one APB transfer for each | `AW_W_TOGETHER`, `NOT_BOTH`, `ONE_AT_A_TIME`, `ONE_APB_TRANSFER` |
+| No response before the APB transfer ends | `B_AFTER_APB`, `R_AFTER_APB`, `RESPONSE_FOLLOWS` |
+| Address, data, strobes and errors cross unchanged | `APB_DIRECTION`, `APB_ADDRESS`, `APB_WRITE`, `READ_DATA`, `B_RESPONSE`, `R_RESPONSE` |
+| APB protocol | `ENABLE_NEEDS_SELECT`, `READ_STROBE_ZERO`, `SETUP_FIRST`, `SETUP_ONCE`, `ACCESS_HOLDS`, `ACCESS_ENDS`, `APB_STABLE` |
+| Responses hold until the master is ready | `B_HOLDS`, `R_HOLDS` |
+| Progress and reset | `WRITE_ACCEPTED`, `READ_ACCEPTED`, `APB_FINISHES`, `RESET_IDLE` |
+
 ## RTL regression on Icarus Verilog
 
-`tb/portable/gpio_control_tb.sv` covers all 16 strobe masks on all four registers, address decode, `AW`-first and `W`-first writes, 0 to 3 wait cycles, stalled responses, reset during a stalled access, and 64 random write/read pairs for each seed.
+`tb/portable/gpio_control_tb.sv` covers all 16 strobe masks on all four registers, address decode, `AW`-first and `W`-first writes, 0 to 3 wait cycles, stalled responses, reset during a stalled access, and 64 random write/read pairs for each seed. It also samples every output before and after each change of the inputs, to show that no output follows an input without a clock edge.

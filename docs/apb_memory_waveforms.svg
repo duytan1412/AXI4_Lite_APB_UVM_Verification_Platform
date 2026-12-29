@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 626" width="1200" height="626" role="img" aria-label="Simulation waveforms: an APB write that stops after SETUP does not change the memory">
+<title>Simulation waveforms: an APB write that stops after SETUP does not change the memory</title>
+<rect width="1200" height="626" rx="10" fill="#ffffff"/>
+<defs><marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker><marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker><marker id="a-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker><marker id="a-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6d28d9"/></marker><marker id="a-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker><marker id="a-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs>
+<text x="40" y="42" font-size="22" font-weight="700" fill="#1f2937" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">APB memory: a write that stops after SETUP changes nothing</text>
+<text x="40" y="70" font-size="16.5" font-weight="400" fill="#5b6472" text-anchor="start" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">The second write, 0xDEADBEEF to 0x004, drops PSEL before ACCESS. Word 1 keeps its old value, and the next read returns it.</text>
+<line x1="223.7" y1="118" x2="441.4" y2="118" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="332.5" y="110" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">write 0x000</text>
+<line x1="447.4" y1="118" x2="497.3" y2="118" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+<text x="472.3" y="110" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">stopped</text>
+<line x1="726.9" y1="118" x2="944.5" y2="118" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+<text x="835.7" y="110" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">read 0x004</text>
+<line x1="950.5" y1="118" x2="1157.0" y2="118" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+<text x="1053.8" y="110" font-size="15" font-weight="600" fill="#1f2937" text-anchor="middle" font-family="'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">read 0x000</text>
+<line x1="192.8" y1="128" x2="192.8" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="248.7" y1="128" x2="248.7" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="304.6" y1="128" x2="304.6" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="360.5" y1="128" x2="360.5" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="416.4" y1="128" x2="416.4" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="472.3" y1="128" x2="472.3" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="528.2" y1="128" x2="528.2" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="584.1" y1="128" x2="584.1" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="640.0" y1="128" x2="640.0" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="696.0" y1="128" x2="696.0" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="751.9" y1="128" x2="751.9" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="807.8" y1="128" x2="807.8" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="863.7" y1="128" x2="863.7" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="919.6" y1="128" x2="919.6" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="975.5" y1="128" x2="975.5" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1031.4" y1="128" x2="1031.4" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1087.3" y1="128" x2="1087.3" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<line x1="1143.2" y1="128" x2="1143.2" y2="608" stroke="#e5e7eb" stroke-width="1"/>
+<text x="160" y="159.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">PCLK</text>
+<polyline points="176.0,170.0 192.8,170.0 192.8,136.0 220.7,136.0 220.7,170.0 248.7,170.0 248.7,136.0 276.6,136.0 276.6,170.0 304.6,170.0 304.6,136.0 332.5,136.0 332.5,170.0 360.5,170.0 360.5,136.0 388.5,136.0 388.5,170.0 416.4,170.0 416.4,136.0 444.4,136.0 444.4,170.0 472.3,170.0 472.3,136.0 500.3,136.0 500.3,170.0 528.2,170.0 528.2,136.0 556.2,136.0 556.2,170.0 584.1,170.0 584.1,136.0 612.1,136.0 612.1,170.0 640.0,170.0 640.0,136.0 668.0,136.0 668.0,170.0 696.0,170.0 696.0,136.0 723.9,136.0 723.9,170.0 751.9,170.0 751.9,136.0 779.8,136.0 779.8,170.0 807.8,170.0 807.8,136.0 835.7,136.0 835.7,170.0 863.7,170.0 863.7,136.0 891.6,136.0 891.6,170.0 919.6,170.0 919.6,136.0 947.5,136.0 947.5,170.0 975.5,170.0 975.5,136.0 1003.5,136.0 1003.5,170.0 1031.4,170.0 1031.4,136.0 1059.4,136.0 1059.4,170.0 1087.3,170.0 1087.3,136.0 1115.3,136.0 1115.3,170.0 1143.2,170.0 1143.2,136.0 1160.0,136.0" fill="none" stroke="#5b6472" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="160" y="207.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">PSEL</text>
+<rect x="220.7" y="184" width="279.5" height="34" fill="#2563eb" opacity="0.14"/>
+<rect x="723.9" y="184" width="436.1" height="34" fill="#2563eb" opacity="0.14"/>
+<polyline points="176.0,218.0 220.7,218.0 220.7,184.0 500.3,184.0 500.3,218.0 723.9,218.0 723.9,184.0 1160.0,184.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="255.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">PENABLE</text>
+<rect x="276.6" y="232" width="167.7" height="34" fill="#2563eb" opacity="0.14"/>
+<rect x="779.8" y="232" width="167.7" height="34" fill="#2563eb" opacity="0.14"/>
+<rect x="1003.5" y="232" width="156.5" height="34" fill="#2563eb" opacity="0.14"/>
+<polyline points="176.0,266.0 276.6,266.0 276.6,232.0 444.4,232.0 444.4,266.0 779.8,266.0 779.8,232.0 947.5,232.0 947.5,266.0 1003.5,266.0 1003.5,232.0 1160.0,232.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="303.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">PWRITE</text>
+<rect x="220.7" y="280" width="503.2" height="34" fill="#2563eb" opacity="0.14"/>
+<polyline points="176.0,314.0 220.7,314.0 220.7,280.0 723.9,280.0 723.9,314.0 1160.0,314.0" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="351.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">PADDR</text>
+<line x1="176.0" y1="345.0" x2="220.7" y2="345.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="220.7,345.0 225.7,328 439.4,328 444.4,345.0 439.4,362 225.7,362" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="332.5" y="350.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x000</text>
+<polygon points="444.4,345.0 449.4,328 495.3,328 500.3,345.0 495.3,362 449.4,362" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="472.3" y="350.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x004</text>
+<line x1="500.3" y1="345.0" x2="723.9" y2="345.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="723.9,345.0 728.9,328 942.5,328 947.5,345.0 942.5,362 728.9,362" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="835.7" y="350.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x004</text>
+<polygon points="947.5,345.0 952.5,328 1155.0,328 1160.0,345.0 1155.0,362 952.5,362" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1053.8" y="350.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x000</text>
+<text x="160" y="399.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">PWDATA</text>
+<line x1="176.0" y1="393.0" x2="220.7" y2="393.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="220.7,393.0 225.7,376 439.4,376 444.4,393.0 439.4,410 225.7,410" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="332.5" y="398.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x11223344</text>
+<polygon points="444.4,393.0 449.4,376 495.3,376 500.3,393.0 495.3,410 449.4,410" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="500.3" y1="393.0" x2="1160.0" y2="393.0" stroke="#d1d5db" stroke-width="2"/>
+<text x="160" y="447.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">PREADY</text>
+<rect x="360.5" y="424" width="111.8" height="34" fill="#15803d" opacity="0.14"/>
+<rect x="863.7" y="424" width="111.8" height="34" fill="#15803d" opacity="0.14"/>
+<rect x="1087.3" y="424" width="72.7" height="34" fill="#15803d" opacity="0.14"/>
+<polyline points="176.0,458.0 360.5,458.0 360.5,424.0 472.3,424.0 472.3,458.0 863.7,458.0 863.7,424.0 975.5,424.0 975.5,458.0 1087.3,458.0 1087.3,424.0 1160.0,424.0" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="160" y="495.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">PRDATA</text>
+<line x1="176.0" y1="489.0" x2="863.7" y2="489.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="863.7,489.0 868.7,472 942.5,472 947.5,489.0 942.5,506 868.7,506" fill="#15803d" fill-opacity="0.12" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="905.6" y="493.9" text-anchor="middle" font-size="13.9" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x00000000</text>
+<line x1="947.5" y1="489.0" x2="1087.3" y2="489.0" stroke="#d1d5db" stroke-width="2"/>
+<polygon points="1087.3,489.0 1092.3,472 1155.0,472 1160.0,489.0 1155.0,506 1092.3,506" fill="#15803d" fill-opacity="0.12" stroke="#15803d" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="1123.7" y="493.2" text-anchor="middle" font-size="11.9" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x11223344</text>
+<text x="160" y="543.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">word 0</text>
+<polygon points="176.0,537.0 181.0,520 411.4,520 416.4,537.0 411.4,554 181.0,554" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="296.2" y="542.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x00000000</text>
+<polygon points="416.4,537.0 421.4,520 1155.0,520 1160.0,537.0 1155.0,554 421.4,554" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="788.2" y="542.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x11223344</text>
+<text x="160" y="591.0" text-anchor="end" font-size="17" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">word 1</text>
+<polygon points="176.0,585.0 181.0,568 1155.0,568 1160.0,585.0 1155.0,602 181.0,602" fill="#b45309" fill-opacity="0.12" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="668.0" y="590.6" text-anchor="middle" font-size="16.0" fill="#1f2937" font-family="Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace">0x00000000</text>
+</svg>
